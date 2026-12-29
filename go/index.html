@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pure Glow Spa — Play Free</title>
+  <meta name="description" content="Satisfying ASMR pore cleansing & glass-skin spa game. Instant free play in Telegram or browser!" />
+  <meta property="og:title" content="Pure Glow Spa — Play Free" />
+  <meta property="og:description" content="Cleanse congested pores with 7 ASMR spa tools and reveal glass skin Before & After!" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2310b981'/%3E%3Cpath d='M32 13 C32 13 46 29 46 39 C46 46.7 39.7 53 32 53 C24.3 53 18 46.7 18 39 C18 29 32 13 32 13 Z' fill='%23ecfdf5'/%3E%3C/svg%3E" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(167, 243, 208, 0.55), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(253, 230, 198, 0.72), transparent 55%),
+        linear-gradient(155deg, #fff8f0 0%, #e6f7f1 100%);
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      border-radius: 26px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.12);
+      text-align: center;
+      position: relative;
+    }
+    .lang-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 74px;
+      height: 74px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #34d399, #059669);
+      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.3);
+      margin-bottom: 14px;
+      font-size: 36px;
+    }
+    h1 {
+      font-size: 27px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.12;
+      margin-bottom: 8px;
+    }
+    .sub {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.45;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 11px;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-tg {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
+    }
+    .btn-web {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.24);
+    }
+    .btn-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+    .hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <button class="lang-btn" id="langBtn" type="button">EN / RU</button>
+    <div class="badge" aria-hidden="true">✨</div>
+    <h1>Pure Glow Spa</h1>
+    <p class="sub" id="subText"></p>
+
+    <a class="btn btn-tg" href="https://t.me/PureGlowSpa_bot/play" rel="noopener">
+      <span>✈️</span>
+      <div>
+        <span id="tgLabel"></span>
+        <span class="btn-sub" id="tgSub"></span>
+      </div>
+    </a>
+
+    <a class="btn btn-web" href="../" rel="noopener">
+      <span>🫧</span>
+      <div>
+        <span id="webLabel"></span>
+        <span class="btn-sub" id="webSub"></span>
+      </div>
+    </a>
+
+    <p class="hint" id="hintText"></p>
+  </main>
+
+  <script>
+    const TEXTS = {
+      ru: {
+        title: 'Pure Glow Spa — Играть бесплатно',
+        sub: 'Очищай поры, используй 7 ASMR-инструментов и добейся сияющей кожи До и После:',
+        tgLabel: 'Открыть в Telegram',
+        tgSub: 'Моментальный запуск • iOS / Android / ПК',
+        webLabel: 'Играть в браузере',
+        webSub: 'Без установки • Web-версия',
+        hint: 'В Telegram нажми «Запустить» внизу, чтобы сразу начать спа-сеанс',
+      },
+      en: {
+        title: 'Pure Glow Spa — Play Free',
+        sub: 'Cleanse congested pores with 7 ASMR spa tools and reveal a glass-skin Before & After:',
+        tgLabel: 'Play on Telegram',
+        tgSub: 'Instant launch • iOS / Android / Desktop',
+        webLabel: 'Play in Browser',
+        webSub: 'No download • Instant Web',
+        hint: 'Tap Launch in Telegram to start your relaxing ASMR spa session',
+      },
+    };
+    const raw = (navigator.language || 'en').toLowerCase();
+    let lang = ['ru', 'uk', 'be', 'kk', 'uz'].some((c) => raw.startsWith(c)) ? 'ru' : 'en';
+    function render() {
+      const t = TEXTS[lang];
+      document.title = t.title;
+      document.documentElement.lang = lang;
+      document.getElementById('subText').textContent = t.sub;
+      document.getElementById('tgLabel').textContent = t.tgLabel;
+      document.getElementById('tgSub').textContent = t.tgSub;
+      document.getElementById('webLabel').textContent = t.webLabel;
+      document.getElementById('webSub').textContent = t.webSub;
+      document.getElementById('hintText').textContent = t.hint;
+      document.getElementById('langBtn').textContent = lang === 'ru' ? '🌐 RU' : '🌐 EN';
+    }
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === 'ru' ? 'en' : 'ru';
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>
